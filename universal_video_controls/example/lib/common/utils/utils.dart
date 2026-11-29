@@ -6,9 +6,9 @@ import 'utils_import.dart';
 
 Future<void> showFilePicker(BuildContext context,
     void Function(VideoPlayerController) onControllerCreated) async {
-  final result = await FilePicker.platform.pickFiles(type: FileType.any);
-  if (result?.files.isNotEmpty ?? false) {
-    final file = result!.files.first;
+  final result = await FilePicker.pickFiles(type: FileType.any);
+  if (result?.isNotEmpty ?? false) {
+    final file = result!.first;
     if (file.path != null) {
       final controller = initializeVideoPlayer(file.path!);
       onControllerCreated(controller);
