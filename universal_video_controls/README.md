@@ -286,6 +286,32 @@ MaterialDesktopVideoControlsTheme(
 | F                       | Enter/Exit Fullscreen |
 | Escape                  | Exit Fullscreen       |
 
+#### Live streams
+
+Players report a live stream with an unbounded duration (fvp uses the largest
+64-bit microsecond value), which the controls would print as
+`00:18 / 106751991:04:00:54` next to an empty seek bar. Set
+`detectLiveStreams: true` to treat any duration past 100 years as live: the
+position shows `LIVE • 00:18` (elapsed time) and the seek bar is hidden.
+
+It is off by default. Turn it on for each theme you use, `normal` and
+`fullscreen`:
+
+```dart
+MaterialVideoControlsTheme(
+  normal: const MaterialVideoControlsThemeData(detectLiveStreams: true),
+  fullscreen: const MaterialVideoControlsThemeData(detectLiveStreams: true),
+  child: VideoControls(player: player),
+);
+
+// Desktop controls (Windows, macOS, Linux) read their own theme.
+MaterialDesktopVideoControlsTheme(
+  normal: const MaterialDesktopVideoControlsThemeData(detectLiveStreams: true),
+  fullscreen: const MaterialDesktopVideoControlsThemeData(detectLiveStreams: true),
+  child: VideoControls(player: player),
+);
+```
+
 ##### `CupertinoVideoControls`
 
 - [iOS-style](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios) video controls.

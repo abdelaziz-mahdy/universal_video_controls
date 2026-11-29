@@ -7,9 +7,12 @@ library;
 
 // ignore_for_file: non_constant_identifier_names
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:universal_video_controls/universal_players/abstract.dart';
+
 import '../../../universal_video_controls.dart';
+
 import 'package:volume_controller/volume_controller.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 
@@ -23,18 +26,16 @@ import 'widgets/video_controls_theme_data_injector.dart';
 ///
 /// {@endtemplate}
 Widget MaterialVideoControls(VideoControlsState state) {
-  return const VideoControlsThemeDataInjector(
-    child: _MaterialVideoControls(),
-  );
+  return const VideoControlsThemeDataInjector(child: _MaterialVideoControls());
 }
 
 /// [MaterialVideoControlsThemeData] available in this [context].
 MaterialVideoControlsThemeData _theme(BuildContext context) =>
     FullscreenInheritedWidget.maybeOf(context) == null
-        ? MaterialVideoControlsTheme.maybeOf(context)?.normal ??
-            kDefaultMaterialVideoControlsThemeData
-        : MaterialVideoControlsTheme.maybeOf(context)?.fullscreen ??
-            kDefaultMaterialVideoControlsThemeDataFullscreen;
+    ? MaterialVideoControlsTheme.maybeOf(context)?.normal ??
+          kDefaultMaterialVideoControlsThemeData
+    : MaterialVideoControlsTheme.maybeOf(context)?.fullscreen ??
+          kDefaultMaterialVideoControlsThemeDataFullscreen;
 
 /// Default [MaterialVideoControlsThemeData].
 const kDefaultMaterialVideoControlsThemeData = MaterialVideoControlsThemeData();
@@ -42,68 +43,62 @@ const kDefaultMaterialVideoControlsThemeData = MaterialVideoControlsThemeData();
 /// Default [MaterialVideoControlsThemeData] for fullscreen.
 const kDefaultMaterialVideoControlsThemeDataFullscreen =
     MaterialVideoControlsThemeData(
-  displaySeekBar: true,
-  volumeGesture: true,
-  brightnessGesture: true,
-  seekGesture: true,
-  gesturesEnabledWhileControlsVisible: true,
-  seekOnDoubleTap: true,
-  seekOnDoubleTapEnabledWhileControlsVisible: true,
-  visibleOnMount: false,
-  speedUpOnLongPress: false,
-  speedUpFactor: 2.0,
-  verticalGestureSensitivity: 100,
-  horizontalGestureSensitivity: 1000,
-  backdropColor: Color(0x66000000),
-  padding: null,
-  controlsHoverDuration: Duration(seconds: 3),
-  controlsTransitionDuration: Duration(milliseconds: 300),
-  bufferingIndicatorBuilder: null,
-  volumeIndicatorBuilder: null,
-  brightnessIndicatorBuilder: null,
-  seekIndicatorBuilder: null,
-  speedUpIndicatorBuilder: null,
-  primaryButtonBar: [
-    Spacer(flex: 2),
-    // MaterialSkipPreviousButton(),
-    Spacer(),
-    MaterialPlayOrPauseButton(iconSize: 56.0),
-    Spacer(),
-    // MaterialSkipNextButton(),
-    Spacer(flex: 2),
-  ],
-  topButtonBar: [],
-  topButtonBarMargin: EdgeInsets.symmetric(
-    horizontal: 16.0,
-  ),
-  bottomButtonBar: [
-    MaterialPositionIndicator(),
-    Spacer(),
-    MaterialFullscreenButton(),
-  ],
-  bottomButtonBarMargin: EdgeInsets.only(
-    left: 16.0,
-    right: 8.0,
-    bottom: 42.0,
-  ),
-  buttonBarHeight: 56.0,
-  buttonBarButtonSize: 24.0,
-  buttonBarButtonColor: Color(0xFFFFFFFF),
-  seekBarMargin: EdgeInsets.only(
-    left: 16.0,
-    right: 16.0,
-    bottom: 42.0,
-  ),
-  seekBarHeight: 2.4,
-  seekBarContainerHeight: 36.0,
-  seekBarColor: Color(0x3DFFFFFF),
-  seekBarPositionColor: Color(0xFFFF0000),
-  seekBarBufferColor: Color(0x3DFFFFFF),
-  seekBarThumbSize: 12.8,
-  seekBarThumbColor: Color(0xFFFF0000),
-  seekBarAlignment: Alignment.bottomCenter,
-  shiftSubtitlesOnControlsVisibilityChange: false,
-);
+      displaySeekBar: true,
+      volumeGesture: true,
+      brightnessGesture: true,
+      seekGesture: true,
+      gesturesEnabledWhileControlsVisible: true,
+      seekOnDoubleTap: true,
+      seekOnDoubleTapEnabledWhileControlsVisible: true,
+      visibleOnMount: false,
+      speedUpOnLongPress: false,
+      speedUpFactor: 2.0,
+      verticalGestureSensitivity: 100,
+      horizontalGestureSensitivity: 1000,
+      backdropColor: Color(0x66000000),
+      padding: null,
+      controlsHoverDuration: Duration(seconds: 3),
+      controlsTransitionDuration: Duration(milliseconds: 300),
+      bufferingIndicatorBuilder: null,
+      volumeIndicatorBuilder: null,
+      brightnessIndicatorBuilder: null,
+      seekIndicatorBuilder: null,
+      speedUpIndicatorBuilder: null,
+      primaryButtonBar: [
+        Spacer(flex: 2),
+        // MaterialSkipPreviousButton(),
+        Spacer(),
+        MaterialPlayOrPauseButton(iconSize: 56.0),
+        Spacer(),
+        // MaterialSkipNextButton(),
+        Spacer(flex: 2),
+      ],
+      topButtonBar: [],
+      topButtonBarMargin: EdgeInsets.symmetric(horizontal: 16.0),
+      bottomButtonBar: [
+        MaterialPositionIndicator(),
+        Spacer(),
+        MaterialFullscreenButton(),
+      ],
+      bottomButtonBarMargin: EdgeInsets.only(
+        left: 16.0,
+        right: 8.0,
+        bottom: 42.0,
+      ),
+      buttonBarHeight: 56.0,
+      buttonBarButtonSize: 24.0,
+      buttonBarButtonColor: Color(0xFFFFFFFF),
+      seekBarMargin: EdgeInsets.only(left: 16.0, right: 16.0, bottom: 42.0),
+      seekBarHeight: 2.4,
+      seekBarContainerHeight: 36.0,
+      seekBarColor: Color(0x3DFFFFFF),
+      seekBarPositionColor: Color(0xFFFF0000),
+      seekBarBufferColor: Color(0x3DFFFFFF),
+      seekBarThumbSize: 12.8,
+      seekBarThumbColor: Color(0xFFFF0000),
+      seekBarAlignment: Alignment.bottomCenter,
+      shiftSubtitlesOnControlsVisibilityChange: false,
+    );
 
 /// {@template material_video_controls_theme_data}
 ///
@@ -115,6 +110,16 @@ class MaterialVideoControlsThemeData {
 
   /// Whether to display seek bar.
   final bool displaySeekBar;
+
+  /// Treat a stream whose duration is past 100 years as live.
+  ///
+  /// Players report live streams with an unbounded duration (fvp uses the
+  /// largest 64-bit microsecond value). When `true`, such a stream shows
+  /// `LIVE • 00:18` (elapsed time) instead of the raw duration, and the seek
+  /// bar is hidden, since a live stream has nothing to seek on.
+  ///
+  /// Off by default: the controls behave as in 2.0.x.
+  final bool detectLiveStreams;
 
   /// Whether to modify volume on vertical drag gesture on the right side of the screen.
   final bool volumeGesture;
@@ -267,6 +272,7 @@ class MaterialVideoControlsThemeData {
   /// {@macro material_video_controls_theme_data}
   const MaterialVideoControlsThemeData({
     this.displaySeekBar = true,
+    this.detectLiveStreams = false,
     this.volumeGesture = false,
     this.brightnessGesture = false,
     this.seekGesture = false,
@@ -324,6 +330,7 @@ class MaterialVideoControlsThemeData {
   /// Creates a copy of this [MaterialVideoControlsThemeData] with the given fields replaced by the non-null parameter values.
   MaterialVideoControlsThemeData copyWith({
     bool? displaySeekBar,
+    bool? detectLiveStreams,
     bool? volumeGesture,
     bool? brightnessGesture,
     bool? seekGesture,
@@ -366,19 +373,22 @@ class MaterialVideoControlsThemeData {
   }) {
     return MaterialVideoControlsThemeData(
       displaySeekBar: displaySeekBar ?? this.displaySeekBar,
+      detectLiveStreams: detectLiveStreams ?? this.detectLiveStreams,
       volumeGesture: volumeGesture ?? this.volumeGesture,
       brightnessGesture: brightnessGesture ?? this.brightnessGesture,
       seekGesture: seekGesture ?? this.seekGesture,
       gesturesEnabledWhileControlsVisible:
           gesturesEnabledWhileControlsVisible ??
-              this.gesturesEnabledWhileControlsVisible,
+          this.gesturesEnabledWhileControlsVisible,
       seekOnDoubleTap: seekOnDoubleTap ?? this.seekOnDoubleTap,
       seekOnDoubleTapEnabledWhileControlsVisible:
           seekOnDoubleTapEnabledWhileControlsVisible ??
-              this.seekOnDoubleTapEnabledWhileControlsVisible,
-      seekOnDoubleTapLayoutTapsRatios: seekOnDoubleTapLayoutTapsRatios ??
+          this.seekOnDoubleTapEnabledWhileControlsVisible,
+      seekOnDoubleTapLayoutTapsRatios:
+          seekOnDoubleTapLayoutTapsRatios ??
           this.seekOnDoubleTapLayoutTapsRatios,
-      seekOnDoubleTapLayoutWidgetRatios: seekOnDoubleTapLayoutWidgetRatios ??
+      seekOnDoubleTapLayoutWidgetRatios:
+          seekOnDoubleTapLayoutWidgetRatios ??
           this.seekOnDoubleTapLayoutWidgetRatios,
       visibleOnMount: visibleOnMount ?? this.visibleOnMount,
       speedUpOnLongPress: speedUpOnLongPress ?? this.speedUpOnLongPress,
@@ -422,7 +432,7 @@ class MaterialVideoControlsThemeData {
       seekBarAlignment: seekBarAlignment ?? this.seekBarAlignment,
       shiftSubtitlesOnControlsVisibilityChange:
           shiftSubtitlesOnControlsVisibilityChange ??
-              this.shiftSubtitlesOnControlsVisibilityChange,
+          this.shiftSubtitlesOnControlsVisibilityChange,
     );
   }
 }
@@ -569,24 +579,20 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
       _player = player(context);
     }
     if (subscriptions.isEmpty) {
-      subscriptions.addAll(
-        [
-          // player(context).stream.playlist.listen(
-          //   (event) {
-          //     setState(() {
-          //       playlist = event;
-          //     });
-          //   },
-          // ),
-          player(context).stream.buffering.listen(
-            (event) {
-              setState(() {
-                buffering = event;
-              });
-            },
-          ),
-        ],
-      );
+      subscriptions.addAll([
+        // player(context).stream.playlist.listen(
+        //   (event) {
+        //     setState(() {
+        //       playlist = event;
+        //     });
+        //   },
+        // ),
+        player(context).stream.buffering.listen((event) {
+          setState(() {
+            buffering = event;
+          });
+        }),
+      ]);
 
       if (_theme(context).visibleOnMount) {
         hideControlsTimer();
@@ -621,12 +627,7 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
     if (_theme(context).shiftSubtitlesOnControlsVisibilityChange) {
       state(context).setSubtitleViewPadding(
         state(context).widget.subtitleViewConfiguration.padding +
-            EdgeInsets.fromLTRB(
-              0.0,
-              0.0,
-              0.0,
-              subtitleVerticalShiftOffset,
-            ),
+            EdgeInsets.fromLTRB(0.0, 0.0, 0.0, subtitleVerticalShiftOffset),
       );
     }
   }
@@ -862,11 +863,15 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
   Widget build(BuildContext context) {
     var seekOnDoubleTapEnabledWhileControlsAreVisible =
         (_theme(context).seekOnDoubleTap &&
-            _theme(context).seekOnDoubleTapEnabledWhileControlsVisible);
-    assert(_theme(context).seekOnDoubleTapLayoutTapsRatios.length == 3,
-        "The number of seekOnDoubleTapLayoutTapsRatios must be 3, i.e. [1, 1, 1]");
-    assert(_theme(context).seekOnDoubleTapLayoutWidgetRatios.length == 3,
-        "The number of seekOnDoubleTapLayoutWidgetRatios must be 3, i.e. [1, 1, 1]");
+        _theme(context).seekOnDoubleTapEnabledWhileControlsVisible);
+    assert(
+      _theme(context).seekOnDoubleTapLayoutTapsRatios.length == 3,
+      "The number of seekOnDoubleTapLayoutTapsRatios must be 3, i.e. [1, 1, 1]",
+    );
+    assert(
+      _theme(context).seekOnDoubleTapLayoutWidgetRatios.length == 3,
+      "The number of seekOnDoubleTapLayoutWidgetRatios must be 3, i.e. [1, 1, 1]",
+    );
     return Theme(
       data: Theme.of(context).copyWith(
         focusColor: const Color(0x00000000),
@@ -904,9 +909,7 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                   alignment: Alignment.center,
                   children: [
                     Positioned.fill(
-                      child: Container(
-                        color: _theme(context).backdropColor,
-                      ),
+                      child: Container(color: _theme(context).backdropColor),
                     ),
                     // We are adding 16.0 boundary around the actual controls (which contain the vertical drag gesture detectors).
                     // This will make the hit-test on edges (e.g. swiping to: show status-bar, show navigation-bar, go back in navigation) not activate the swipe gesture annoyingly.
@@ -965,9 +968,11 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                               if ((!mount &&
                                       _theme(context).brightnessGesture) ||
                                   (_theme(context).brightnessGesture &&
-                                      _theme(context)
-                                          .gesturesEnabledWhileControlsVisible)) {
-                                final brightness = _brightnessValue -
+                                      _theme(
+                                        context,
+                                      ).gesturesEnabledWhileControlsVisible)) {
+                                final brightness =
+                                    _brightnessValue -
                                     delta /
                                         _theme(context)
                                             .verticalGestureSensitivity;
@@ -979,9 +984,11 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
 
                               if ((!mount && _theme(context).volumeGesture) ||
                                   (_theme(context).volumeGesture &&
-                                      _theme(context)
-                                          .gesturesEnabledWhileControlsVisible)) {
-                                final volume = _volumeValue -
+                                      _theme(
+                                        context,
+                                      ).gesturesEnabledWhileControlsVisible)) {
+                                final volume =
+                                    _volumeValue -
                                     delta /
                                         _theme(context)
                                             .verticalGestureSensitivity;
@@ -990,20 +997,19 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                               }
                             }
                           },
-                          child: Container(
-                            color: const Color(0x00000000),
-                          ),
+                          child: Container(color: const Color(0x00000000)),
                         ),
                       ),
                     ),
                     if (mount)
                       Padding(
-                        padding: _theme(context).padding ??
+                        padding:
+                            _theme(context).padding ??
                             (
-                                // Add padding in fullscreen!
-                                isFullscreen(context)
-                                    ? MediaQuery.of(context).padding
-                                    : EdgeInsets.zero),
+                            // Add padding in fullscreen!
+                            isFullscreen(context)
+                                ? MediaQuery.of(context).padding
+                                : EdgeInsets.zero),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -1024,8 +1030,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                               child: AnimatedOpacity(
                                 curve: Curves.easeInOut,
                                 opacity: buffering ? 0.0 : 1.0,
-                                duration:
-                                    _theme(context).controlsTransitionDuration,
+                                duration: _theme(context)
+                                    .controlsTransitionDuration,
                                 child: Center(
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -1090,9 +1096,7 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                         alignment: Alignment.bottomCenter,
                         children: [
                           if (_theme(context).displaySeekBar)
-                            MaterialSeekBar(
-                              delta: _seekBarDeltaValueNotifier,
-                            ),
+                            MaterialSeekBar(delta: _seekBarDeltaValueNotifier),
                           Container(
                             height: _theme(context).buttonBarHeight,
                             margin: _theme(context).bottomButtonBarMargin,
@@ -1104,12 +1108,13 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
               // Buffering Indicator.
               IgnorePointer(
                 child: Padding(
-                  padding: _theme(context).padding ??
+                  padding:
+                      _theme(context).padding ??
                       (
-                          // Add padding in fullscreen!
-                          isFullscreen(context)
-                              ? MediaQuery.of(context).padding
-                              : EdgeInsets.zero),
+                      // Add padding in fullscreen!
+                      isFullscreen(context)
+                          ? MediaQuery.of(context).padding
+                          : EdgeInsets.zero),
                   child: Column(
                     children: [
                       Container(
@@ -1123,16 +1128,16 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                               begin: 0.0,
                               end: buffering ? 1.0 : 0.0,
                             ),
-                            duration:
-                                _theme(context).controlsTransitionDuration,
+                            duration: _theme(context)
+                                .controlsTransitionDuration,
                             builder: (context, value, child) {
                               // Only mount the buffering indicator if the opacity is greater than 0.0.
                               // This has been done to prevent redundant resource usage in [CircularProgressIndicator].
                               if (value > 0.0) {
                                 return Opacity(
                                   opacity: value,
-                                  child: _theme(context)
-                                          .bufferingIndicatorBuilder
+                                  child:
+                                      _theme(context).bufferingIndicatorBuilder
                                           ?.call(context) ??
                                       child!,
                                 );
@@ -1157,15 +1162,16 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
               IgnorePointer(
                 child: AnimatedOpacity(
                   curve: Curves.easeInOut,
-                  opacity: (!mount ||
+                  opacity:
+                      (!mount ||
                               _theme(context)
                                   .gesturesEnabledWhileControlsVisible) &&
                           _volumeIndicator
                       ? 1.0
                       : 0.0,
                   duration: _theme(context).controlsTransitionDuration,
-                  child: _theme(context)
-                          .volumeIndicatorBuilder
+                  child:
+                      _theme(context).volumeIndicatorBuilder
                           ?.call(context, _volumeValue) ??
                       Container(
                         alignment: Alignment.center,
@@ -1188,8 +1194,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                                 _volumeValue == 0.0
                                     ? Icons.volume_off
                                     : _volumeValue < 0.5
-                                        ? Icons.volume_down
-                                        : Icons.volume_up,
+                                    ? Icons.volume_down
+                                    : Icons.volume_up,
                                 color: const Color(0xFFFFFFFF),
                                 size: 24.0,
                               ),
@@ -1215,15 +1221,16 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
               IgnorePointer(
                 child: AnimatedOpacity(
                   curve: Curves.easeInOut,
-                  opacity: (!mount ||
+                  opacity:
+                      (!mount ||
                               _theme(context)
                                   .gesturesEnabledWhileControlsVisible) &&
                           _brightnessIndicator
                       ? 1.0
                       : 0.0,
                   duration: _theme(context).controlsTransitionDuration,
-                  child: _theme(context)
-                          .brightnessIndicatorBuilder
+                  child:
+                      _theme(context).brightnessIndicatorBuilder
                           ?.call(context, _volumeValue) ??
                       Container(
                         alignment: Alignment.center,
@@ -1246,8 +1253,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                                 _brightnessValue < 1.0 / 3.0
                                     ? Icons.brightness_low
                                     : _brightnessValue < 2.0 / 3.0
-                                        ? Icons.brightness_medium
-                                        : Icons.brightness_high,
+                                    ? Icons.brightness_medium
+                                    : Icons.brightness_high,
                                 color: const Color(0xFFFFFFFF),
                                 size: 24.0,
                               ),
@@ -1272,12 +1279,13 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
               // Speedup Indicator.
               IgnorePointer(
                 child: Padding(
-                  padding: _theme(context).padding ??
+                  padding:
+                      _theme(context).padding ??
                       (
-                          // Add padding in fullscreen!
-                          isFullscreen(context)
-                              ? MediaQuery.of(context).padding
-                              : EdgeInsets.zero),
+                      // Add padding in fullscreen!
+                      isFullscreen(context)
+                          ? MediaQuery.of(context).padding
+                          : EdgeInsets.zero),
                   child: Column(
                     children: [
                       Container(
@@ -1288,8 +1296,11 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                         child: AnimatedOpacity(
                           duration: _theme(context).controlsTransitionDuration,
                           opacity: _speedUpIndicator ? 1 : 0,
-                          child: _theme(context).speedUpIndicatorBuilder?.call(
-                                  context, _theme(context).speedUpFactor) ??
+                          child:
+                              _theme(context).speedUpIndicatorBuilder?.call(
+                                context,
+                                _theme(context).speedUpFactor,
+                              ) ??
                               Container(
                                 alignment: Alignment.topCenter,
                                 child: Container(
@@ -1348,8 +1359,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                 child: AnimatedOpacity(
                   duration: _theme(context).controlsTransitionDuration,
                   opacity: showSwipeDuration ? 1 : 0,
-                  child: _theme(context)
-                          .seekIndicatorBuilder
+                  child:
+                      _theme(context).seekIndicatorBuilder
                           ?.call(context, Duration(seconds: swipeDuration)) ??
                       Container(
                         alignment: Alignment.center,
@@ -1407,7 +1418,7 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                                       });
                                       var result =
                                           player(context).state.position -
-                                              value;
+                                          value;
                                       result = result.clamp(
                                         Duration.zero,
                                         player(context).state.duration,
@@ -1423,9 +1434,10 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                                 .seekOnDoubleTapLayoutWidgetRatios[1] >
                             0)
                           Expanded(
-                              flex: _theme(context)
-                                  .seekOnDoubleTapLayoutWidgetRatios[1],
-                              child: const SizedBox()),
+                            flex: _theme(context)
+                                .seekOnDoubleTapLayoutWidgetRatios[1],
+                            child: const SizedBox(),
+                          ),
                         Expanded(
                           flex: _theme(context)
                               .seekOnDoubleTapLayoutWidgetRatios[2],
@@ -1440,22 +1452,23 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                                     onSubmitted: (value) {
                                       _timerSeekForwardButton?.cancel();
                                       _timerSeekForwardButton = Timer(
-                                          const Duration(milliseconds: 200),
-                                          () {
-                                        if (_hideSeekForwardButton) {
-                                          setState(() {
-                                            _hideSeekForwardButton = false;
-                                            _mountSeekForwardButton = false;
-                                          });
-                                        }
-                                      });
+                                        const Duration(milliseconds: 200),
+                                        () {
+                                          if (_hideSeekForwardButton) {
+                                            setState(() {
+                                              _hideSeekForwardButton = false;
+                                              _mountSeekForwardButton = false;
+                                            });
+                                          }
+                                        },
+                                      );
                                       setState(() {
                                         _hideSeekForwardButton = true;
                                       });
 
                                       var result =
                                           player(context).state.position +
-                                              value;
+                                          value;
                                       result = result.clamp(
                                         Duration.zero,
                                         player(context).state.duration,
@@ -1538,37 +1551,35 @@ class MaterialSeekBarState extends State<MaterialSeekBar> {
       _player = player(context);
     }
     if (subscriptions.isEmpty && widget.delta == null) {
-      subscriptions.addAll(
-        [
-          player(context).stream.playing.listen((event) {
-            setState(() {
-              playing = event;
-            });
-          }),
-          player(context).stream.completed.listen((event) {
-            setState(() {
-              position = Duration.zero;
-            });
-          }),
-          player(context).stream.position.listen((event) {
-            setState(() {
-              if (!tapped) {
-                position = event;
-              }
-            });
-          }),
-          player(context).stream.duration.listen((event) {
-            setState(() {
-              duration = event;
-            });
-          }),
-          player(context).stream.buffer.listen((event) {
-            setState(() {
-              buffer = event;
-            });
-          }),
-        ],
-      );
+      subscriptions.addAll([
+        player(context).stream.playing.listen((event) {
+          setState(() {
+            playing = event;
+          });
+        }),
+        player(context).stream.completed.listen((event) {
+          setState(() {
+            position = Duration.zero;
+          });
+        }),
+        player(context).stream.position.listen((event) {
+          setState(() {
+            if (!tapped) {
+              position = event;
+            }
+          });
+        }),
+        player(context).stream.duration.listen((event) {
+          setState(() {
+            duration = event;
+          });
+        }),
+        player(context).stream.buffer.listen((event) {
+          setState(() {
+            buffer = event;
+          });
+        }),
+      ]);
     }
   }
 
@@ -1659,6 +1670,10 @@ class MaterialSeekBarState extends State<MaterialSeekBar> {
 
   @override
   Widget build(BuildContext context) {
+    // A live stream has no timeline to seek on.
+    if (_theme(context).detectLiveStreams && duration.isLive) {
+      return const SizedBox.shrink();
+    }
     return Container(
       clipBehavior: Clip.none,
       margin: _theme(context).seekBarMargin,
@@ -1708,12 +1723,13 @@ class MaterialSeekBarState extends State<MaterialSeekBar> {
                     Positioned(
                       left: tapped
                           ? (constraints.maxWidth -
-                                  _theme(context).seekBarThumbSize / 2) *
-                              slider
+                                    _theme(context).seekBarThumbSize / 2) *
+                                slider
                           : (constraints.maxWidth -
-                                  _theme(context).seekBarThumbSize / 2) *
-                              positionPercent,
-                      bottom: -1.0 * _theme(context).seekBarThumbSize / 2 +
+                                    _theme(context).seekBarThumbSize / 2) *
+                                positionPercent,
+                      bottom:
+                          -1.0 * _theme(context).seekBarThumbSize / 2 +
                           _theme(context).seekBarHeight / 2,
                       child: Container(
                         width: _theme(context).seekBarThumbSize,
@@ -1747,11 +1763,7 @@ class MaterialPlayOrPauseButton extends StatefulWidget {
   /// Overriden icon color for [MaterialSkipPreviousButton].
   final Color? iconColor;
 
-  const MaterialPlayOrPauseButton({
-    super.key,
-    this.iconSize,
-    this.iconColor,
-  });
+  const MaterialPlayOrPauseButton({super.key, this.iconSize, this.iconColor});
 
   @override
   MaterialPlayOrPauseButtonState createState() =>
@@ -1919,7 +1931,8 @@ class MaterialFullscreenButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: () => toggleFullscreen(context),
-      icon: icon ??
+      icon:
+          icon ??
           (isFullscreen(context)
               ? const Icon(Icons.fullscreen_exit)
               : const Icon(Icons.fullscreen)),
@@ -1999,20 +2012,18 @@ class MaterialPositionIndicatorState extends State<MaterialPositionIndicator> {
       _player = player(context);
     }
     if (subscriptions.isEmpty) {
-      subscriptions.addAll(
-        [
-          player(context).stream.position.listen((event) {
-            setState(() {
-              position = event;
-            });
-          }),
-          player(context).stream.duration.listen((event) {
-            setState(() {
-              duration = event;
-            });
-          }),
-        ],
-      );
+      subscriptions.addAll([
+        player(context).stream.position.listen((event) {
+          setState(() {
+            position = event;
+          });
+        }),
+        player(context).stream.duration.listen((event) {
+          setState(() {
+            duration = event;
+          });
+        }),
+      ]);
     }
   }
 
@@ -2032,8 +2043,11 @@ class MaterialPositionIndicatorState extends State<MaterialPositionIndicator> {
   @override
   Widget build(BuildContext context) {
     return Text(
-      '${position.label(reference: duration)} / ${duration.label(reference: duration)}',
-      style: widget.style ??
+      _theme(context).detectLiveStreams && duration.isLive
+          ? 'LIVE • ${position.label()}'
+          : '${position.label(reference: duration)} / ${duration.label(reference: duration)}',
+      style:
+          widget.style ??
           TextStyle(
             height: 1.0,
             fontSize: 12.0,
@@ -2091,10 +2105,7 @@ class _BackwardSeekIndicatorState extends State<_BackwardSeekIndicator> {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0x88767676),
-            Color(0x00767676),
-          ],
+          colors: [Color(0x88767676), Color(0x00767676)],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
@@ -2177,10 +2188,7 @@ class _ForwardSeekIndicatorState extends State<_ForwardSeekIndicator> {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0x00767676),
-            Color(0x88767676),
-          ],
+          colors: [Color(0x00767676), Color(0x88767676)],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),

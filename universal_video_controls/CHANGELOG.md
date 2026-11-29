@@ -2,6 +2,7 @@
 
 - feat: desktop fullscreen (`defaultEnterNativeFullscreen` / `defaultExitNativeFullscreen`) runs on window_manager 0.7 and its native API (`WindowManager.instance.getCurrent()?.isFullScreen`). window_manager 0.6+ is a rewrite on nativeapi; the 0.5 API is now a deprecated bridge.
 - fix(android): compile against the consuming app's `compileSdk` (at least 34), so apps on API 36+ dependencies build (#20, thanks @DaPotatoMan).
+- feat: live streams (#8). Set `detectLiveStreams: true` on `MaterialVideoControlsThemeData` / `MaterialDesktopVideoControlsThemeData` to show `LIVE • 00:18` instead of the unbounded duration players report for live streams, and hide the seek bar. Off by default; see "Live streams" in the README.
 - **BREAKING**: minimum Flutter `>=3.50.0` and Dart `^3.14.0`, required by window_manager 0.7. Apps on older Flutter keep resolving 2.0.2.
 - chore(example): Flutter 3.50 project migration, Android Gradle 9 toolchain, file_picker 13, and an integration test that enters and leaves native fullscreen.
 
