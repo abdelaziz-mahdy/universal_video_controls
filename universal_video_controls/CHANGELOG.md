@@ -1,3 +1,10 @@
+## 2.1.0
+
+- feat: desktop fullscreen (`defaultEnterNativeFullscreen` / `defaultExitNativeFullscreen`) runs on window_manager 0.7 and its native API (`WindowManager.instance.getCurrent()?.isFullScreen`). window_manager 0.6+ is a rewrite on nativeapi; the 0.5 API is now a deprecated bridge.
+- fix(android): compile against the consuming app's `compileSdk` (at least 34), so apps on API 36+ dependencies build (#20, thanks @DaPotatoMan).
+- **BREAKING**: minimum Flutter `>=3.50.0` and Dart `^3.14.0`, required by window_manager 0.7. Apps on older Flutter keep resolving 2.0.2.
+- chore(example): Flutter 3.50 project migration, Android Gradle 9 toolchain, file_picker 13, and an integration test that enters and leaves native fullscreen.
+
 ## 2.0.2
 
 - fix: play/pause and volume buttons now follow a player swapped in place via `VideoControlsState.update(player:)` (they stayed subscribed to the first player's closed streams, so the icon froze after "next episode"), and resolve the player at press time rather than at build time.
