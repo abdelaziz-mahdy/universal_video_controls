@@ -7,9 +7,12 @@ library;
 
 // ignore_for_file: non_constant_identifier_names
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:universal_video_controls/universal_players/abstract.dart';
+
 import '../../../universal_video_controls.dart';
+
 import 'package:volume_controller/volume_controller.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 
@@ -948,9 +951,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                           onHorizontalDragUpdate: (details) {
                             if ((!mount && _theme(context).seekGesture) ||
                                 (_theme(context).seekGesture &&
-                                    _theme(
-                                      context,
-                                    ).gesturesEnabledWhileControlsVisible)) {
+                                    _theme(context)
+                                        .gesturesEnabledWhileControlsVisible)) {
                               onHorizontalDragUpdate(details);
                             }
                           },
@@ -972,9 +974,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                                 final brightness =
                                     _brightnessValue -
                                     delta /
-                                        _theme(
-                                          context,
-                                        ).verticalGestureSensitivity;
+                                        _theme(context)
+                                            .verticalGestureSensitivity;
                                 final result = brightness.clamp(0.0, 1.0);
                                 setBrightness(result);
                               }
@@ -989,9 +990,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                                 final volume =
                                     _volumeValue -
                                     delta /
-                                        _theme(
-                                          context,
-                                        ).verticalGestureSensitivity;
+                                        _theme(context)
+                                            .verticalGestureSensitivity;
                                 final result = volume.clamp(0.0, 1.0);
                                 setVolume(result);
                               }
@@ -1030,9 +1030,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                               child: AnimatedOpacity(
                                 curve: Curves.easeInOut,
                                 opacity: buffering ? 0.0 : 1.0,
-                                duration: _theme(
-                                  context,
-                                ).controlsTransitionDuration,
+                                duration: _theme(context)
+                                    .controlsTransitionDuration,
                                 child: Center(
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -1129,9 +1128,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                               begin: 0.0,
                               end: buffering ? 1.0 : 0.0,
                             ),
-                            duration: _theme(
-                              context,
-                            ).controlsTransitionDuration,
+                            duration: _theme(context)
+                                .controlsTransitionDuration,
                             builder: (context, value, child) {
                               // Only mount the buffering indicator if the opacity is greater than 0.0.
                               // This has been done to prevent redundant resource usage in [CircularProgressIndicator].
@@ -1166,17 +1164,15 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                   curve: Curves.easeInOut,
                   opacity:
                       (!mount ||
-                              _theme(
-                                context,
-                              ).gesturesEnabledWhileControlsVisible) &&
+                              _theme(context)
+                                  .gesturesEnabledWhileControlsVisible) &&
                           _volumeIndicator
                       ? 1.0
                       : 0.0,
                   duration: _theme(context).controlsTransitionDuration,
                   child:
-                      _theme(
-                        context,
-                      ).volumeIndicatorBuilder?.call(context, _volumeValue) ??
+                      _theme(context).volumeIndicatorBuilder
+                          ?.call(context, _volumeValue) ??
                       Container(
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
@@ -1227,18 +1223,15 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                   curve: Curves.easeInOut,
                   opacity:
                       (!mount ||
-                              _theme(
-                                context,
-                              ).gesturesEnabledWhileControlsVisible) &&
+                              _theme(context)
+                                  .gesturesEnabledWhileControlsVisible) &&
                           _brightnessIndicator
                       ? 1.0
                       : 0.0,
                   duration: _theme(context).controlsTransitionDuration,
                   child:
-                      _theme(context).brightnessIndicatorBuilder?.call(
-                        context,
-                        _volumeValue,
-                      ) ??
+                      _theme(context).brightnessIndicatorBuilder
+                          ?.call(context, _volumeValue) ??
                       Container(
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
@@ -1367,10 +1360,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                   duration: _theme(context).controlsTransitionDuration,
                   opacity: showSwipeDuration ? 1 : 0,
                   child:
-                      _theme(context).seekIndicatorBuilder?.call(
-                        context,
-                        Duration(seconds: swipeDuration),
-                      ) ??
+                      _theme(context).seekIndicatorBuilder
+                          ?.call(context, Duration(seconds: swipeDuration)) ??
                       Container(
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
@@ -1400,9 +1391,8 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                     child: Row(
                       children: [
                         Expanded(
-                          flex: _theme(
-                            context,
-                          ).seekOnDoubleTapLayoutWidgetRatios[0],
+                          flex: _theme(context)
+                              .seekOnDoubleTapLayoutWidgetRatios[0],
                           child: _mountSeekBackwardButton
                               ? AnimatedOpacity(
                                   opacity: _hideSeekBackwardButton ? 0 : 1.0,
@@ -1440,20 +1430,17 @@ class _MaterialVideoControlsState extends State<_MaterialVideoControls> {
                               : const SizedBox(),
                         ),
                         //Area in the middle where the double-tap seek buttons are ignored in
-                        if (_theme(
-                              context,
-                            ).seekOnDoubleTapLayoutWidgetRatios[1] >
+                        if (_theme(context)
+                                .seekOnDoubleTapLayoutWidgetRatios[1] >
                             0)
                           Expanded(
-                            flex: _theme(
-                              context,
-                            ).seekOnDoubleTapLayoutWidgetRatios[1],
+                            flex: _theme(context)
+                                .seekOnDoubleTapLayoutWidgetRatios[1],
                             child: const SizedBox(),
                           ),
                         Expanded(
-                          flex: _theme(
-                            context,
-                          ).seekOnDoubleTapLayoutWidgetRatios[2],
+                          flex: _theme(context)
+                              .seekOnDoubleTapLayoutWidgetRatios[2],
                           child: _mountSeekForwardButton
                               ? AnimatedOpacity(
                                   opacity: _hideSeekForwardButton ? 0 : 1.0,

@@ -7,10 +7,12 @@ library;
 
 // ignore_for_file: non_constant_identifier_names
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:universal_video_controls/universal_players/abstract.dart';
+
 import '../../../universal_video_controls.dart';
 
 import 'methods/video_state.dart';
@@ -744,9 +746,8 @@ class _MaterialDesktopVideoControlsState
                                   children: [
                                     Container(
                                       height: _theme(context).buttonBarHeight,
-                                      margin: _theme(
-                                        context,
-                                      ).topButtonBarMargin,
+                                      margin: _theme(context)
+                                          .topButtonBarMargin,
                                       child: Row(
                                         mainAxisSize: MainAxisSize.max,
                                         mainAxisAlignment:
@@ -761,9 +762,8 @@ class _MaterialDesktopVideoControlsState
                                       child: AnimatedOpacity(
                                         curve: Curves.easeInOut,
                                         opacity: buffering ? 0.0 : 1.0,
-                                        duration: _theme(
-                                          context,
-                                        ).controlsTransitionDuration,
+                                        duration: _theme(context)
+                                            .controlsTransitionDuration,
                                         child: Center(
                                           child: Row(
                                             mainAxisSize: MainAxisSize.min,
@@ -771,9 +771,8 @@ class _MaterialDesktopVideoControlsState
                                                 MainAxisAlignment.center,
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.center,
-                                            children: _theme(
-                                              context,
-                                            ).primaryButtonBar,
+                                            children: _theme(context)
+                                                .primaryButtonBar,
                                           ),
                                         ),
                                       ),
@@ -781,9 +780,9 @@ class _MaterialDesktopVideoControlsState
                                     if (_theme(context).displaySeekBar)
                                       Transform.translate(
                                         offset:
-                                            _theme(
-                                              context,
-                                            ).bottomButtonBar.isNotEmpty
+                                            _theme(context)
+                                                .bottomButtonBar
+                                                .isNotEmpty
                                             ? const Offset(0.0, 16.0)
                                             : Offset.zero,
                                         child: MaterialDesktopSeekBar(
@@ -792,9 +791,8 @@ class _MaterialDesktopVideoControlsState
                                           },
                                           onSeekEnd: () {
                                             _timer = Timer(
-                                              _theme(
-                                                context,
-                                              ).controlsHoverDuration,
+                                              _theme(context)
+                                                  .controlsHoverDuration,
                                               () {
                                                 if (mounted) {
                                                   setState(() {
@@ -807,23 +805,21 @@ class _MaterialDesktopVideoControlsState
                                           },
                                         ),
                                       ),
-                                    if (_theme(
-                                      context,
-                                    ).bottomButtonBar.isNotEmpty)
+                                    if (_theme(context)
+                                        .bottomButtonBar
+                                        .isNotEmpty)
                                       Container(
                                         height: _theme(context).buttonBarHeight,
-                                        margin: _theme(
-                                          context,
-                                        ).bottomButtonBarMargin,
+                                        margin: _theme(context)
+                                            .bottomButtonBarMargin,
                                         child: Row(
                                           mainAxisSize: MainAxisSize.max,
                                           mainAxisAlignment:
                                               MainAxisAlignment.start,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.center,
-                                          children: _theme(
-                                            context,
-                                          ).bottomButtonBar,
+                                          children: _theme(context)
+                                              .bottomButtonBar,
                                         ),
                                       ),
                                   ],
@@ -856,9 +852,8 @@ class _MaterialDesktopVideoControlsState
                                         begin: 0.0,
                                         end: buffering ? 1.0 : 0.0,
                                       ),
-                                      duration: _theme(
-                                        context,
-                                      ).controlsTransitionDuration,
+                                      duration: _theme(context)
+                                          .controlsTransitionDuration,
                                       builder: (context, value, child) {
                                         // Only mount the buffering indicator if the opacity is greater than 0.0.
                                         // This has been done to prevent redundant resource usage in [CircularProgressIndicator].
@@ -1542,9 +1537,8 @@ class MaterialDesktopVolumeButtonState
                           data: SliderThemeData(
                             trackHeight: 1.2,
                             inactiveTrackColor: _theme(context).volumeBarColor,
-                            activeTrackColor: _theme(
-                              context,
-                            ).volumeBarActiveColor,
+                            activeTrackColor: _theme(context)
+                                .volumeBarActiveColor,
                             thumbColor: _theme(context).volumeBarThumbColor,
                             thumbShape: RoundSliderThumbShape(
                               enabledThumbRadius:
