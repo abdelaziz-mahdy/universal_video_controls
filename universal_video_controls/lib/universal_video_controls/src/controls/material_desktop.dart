@@ -55,6 +55,16 @@ class MaterialDesktopVideoControlsThemeData {
   /// Whether to display seek bar.
   final bool displaySeekBar;
 
+  /// Treat a stream whose duration is past 100 years as live.
+  ///
+  /// Players report live streams with an unbounded duration (fvp uses the
+  /// largest 64-bit microsecond value). When `true`, such a stream shows
+  /// `LIVE • 00:18` (elapsed time) instead of the raw duration, and the seek
+  /// bar is hidden, since a live stream has nothing to seek on.
+  ///
+  /// Off by default: the controls behave as in 2.0.x.
+  final bool detectLiveStreams;
+
   /// Modify volume on mouse scroll.
   final bool modifyVolumeOnScroll;
 
@@ -179,6 +189,7 @@ class MaterialDesktopVideoControlsThemeData {
   /// {@macro material_desktop_video_controls_theme_data}
   const MaterialDesktopVideoControlsThemeData({
     this.displaySeekBar = true,
+    this.detectLiveStreams = false,
     this.toggleFullscreenOnDoublePress = true,
     this.playAndPauseOnTap = true,
     this.modifyVolumeOnScroll = true,
@@ -228,6 +239,7 @@ class MaterialDesktopVideoControlsThemeData {
   /// Creates a copy of this [MaterialDesktopVideoControlsThemeData] with the given fields replaced by the non-null parameter values.
   MaterialDesktopVideoControlsThemeData copyWith({
     bool? displaySeekBar,
+    bool? detectLiveStreams,
     bool? toggleFullscreenOnDoublePress,
     bool? playAndPauseOnTap,
     bool? modifyVolumeOnScroll,
@@ -265,6 +277,7 @@ class MaterialDesktopVideoControlsThemeData {
   }) {
     return MaterialDesktopVideoControlsThemeData(
       displaySeekBar: displaySeekBar ?? this.displaySeekBar,
+      detectLiveStreams: detectLiveStreams ?? this.detectLiveStreams,
       toggleFullscreenOnDoublePress:
           toggleFullscreenOnDoublePress ?? this.toggleFullscreenOnDoublePress,
       playAndPauseOnTap: playAndPauseOnTap ?? this.playAndPauseOnTap,
@@ -1044,7 +1057,9 @@ class MaterialDesktopSeekBarState extends State<MaterialDesktopSeekBar> {
   @override
   Widget build(BuildContext context) {
     // A live stream has no timeline to seek on.
-    if (duration.isLive) return const SizedBox.shrink();
+    if (_theme(context).detectLiveStreams && duration.isLive) {
+      return const SizedBox.shrink();
+    }
     return Container(
       clipBehavior: Clip.none,
       margin: _theme(context).seekBarMargin,
@@ -1631,7 +1646,7 @@ class MaterialDesktopPositionIndicatorState
   @override
   Widget build(BuildContext context) {
     return Text(
-      duration.isLive
+      _theme(context).detectLiveStreams && duration.isLive
           ? 'LIVE • ${position.label()}'
           : '${position.label(reference: duration)} / ${duration.label(reference: duration)}',
       style:

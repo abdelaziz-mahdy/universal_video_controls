@@ -108,6 +108,16 @@ class MaterialVideoControlsThemeData {
   /// Whether to display seek bar.
   final bool displaySeekBar;
 
+  /// Treat a stream whose duration is past 100 years as live.
+  ///
+  /// Players report live streams with an unbounded duration (fvp uses the
+  /// largest 64-bit microsecond value). When `true`, such a stream shows
+  /// `LIVE • 00:18` (elapsed time) instead of the raw duration, and the seek
+  /// bar is hidden, since a live stream has nothing to seek on.
+  ///
+  /// Off by default: the controls behave as in 2.0.x.
+  final bool detectLiveStreams;
+
   /// Whether to modify volume on vertical drag gesture on the right side of the screen.
   final bool volumeGesture;
 
@@ -259,6 +269,7 @@ class MaterialVideoControlsThemeData {
   /// {@macro material_video_controls_theme_data}
   const MaterialVideoControlsThemeData({
     this.displaySeekBar = true,
+    this.detectLiveStreams = false,
     this.volumeGesture = false,
     this.brightnessGesture = false,
     this.seekGesture = false,
@@ -316,6 +327,7 @@ class MaterialVideoControlsThemeData {
   /// Creates a copy of this [MaterialVideoControlsThemeData] with the given fields replaced by the non-null parameter values.
   MaterialVideoControlsThemeData copyWith({
     bool? displaySeekBar,
+    bool? detectLiveStreams,
     bool? volumeGesture,
     bool? brightnessGesture,
     bool? seekGesture,
@@ -358,6 +370,7 @@ class MaterialVideoControlsThemeData {
   }) {
     return MaterialVideoControlsThemeData(
       displaySeekBar: displaySeekBar ?? this.displaySeekBar,
+      detectLiveStreams: detectLiveStreams ?? this.detectLiveStreams,
       volumeGesture: volumeGesture ?? this.volumeGesture,
       brightnessGesture: brightnessGesture ?? this.brightnessGesture,
       seekGesture: seekGesture ?? this.seekGesture,
@@ -1671,7 +1684,9 @@ class MaterialSeekBarState extends State<MaterialSeekBar> {
   @override
   Widget build(BuildContext context) {
     // A live stream has no timeline to seek on.
-    if (duration.isLive) return const SizedBox.shrink();
+    if (_theme(context).detectLiveStreams && duration.isLive) {
+      return const SizedBox.shrink();
+    }
     return Container(
       clipBehavior: Clip.none,
       margin: _theme(context).seekBarMargin,
@@ -2041,7 +2056,7 @@ class MaterialPositionIndicatorState extends State<MaterialPositionIndicator> {
   @override
   Widget build(BuildContext context) {
     return Text(
-      duration.isLive
+      _theme(context).detectLiveStreams && duration.isLive
           ? 'LIVE • ${position.label()}'
           : '${position.label(reference: duration)} / ${duration.label(reference: duration)}',
       style:

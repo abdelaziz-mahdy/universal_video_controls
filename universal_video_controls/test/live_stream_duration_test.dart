@@ -40,17 +40,22 @@ class _FakePlayer extends AbstractPlayer {
   Widget videoWidget() => const ColoredBox(color: Colors.black);
 }
 
-Future<_FakePlayer> _pumpMobile(WidgetTester tester, Duration duration) async {
+Future<_FakePlayer> _pumpMobile(
+  WidgetTester tester,
+  Duration duration, {
+  bool detect = true,
+}) async {
   final player = _FakePlayer(duration: duration);
   await tester.pumpWidget(
     MaterialApp(
       home: MaterialVideoControlsTheme(
-        normal: const MaterialVideoControlsThemeData(
+        normal: MaterialVideoControlsThemeData(
+          detectLiveStreams: detect,
           visibleOnMount: true,
           // Keep the bars mounted for the whole test.
-          controlsHoverDuration: Duration(hours: 1),
+          controlsHoverDuration: const Duration(hours: 1),
         ),
-        fullscreen: const MaterialVideoControlsThemeData(),
+        fullscreen: MaterialVideoControlsThemeData(detectLiveStreams: detect),
         child: VideoControls(
           player: player,
           wakelock: false,
@@ -63,17 +68,24 @@ Future<_FakePlayer> _pumpMobile(WidgetTester tester, Duration duration) async {
   return player;
 }
 
-Future<_FakePlayer> _pumpDesktop(WidgetTester tester, Duration duration) async {
+Future<_FakePlayer> _pumpDesktop(
+  WidgetTester tester,
+  Duration duration, {
+  bool detect = true,
+}) async {
   final player = _FakePlayer(duration: duration);
   await tester.pumpWidget(
     MaterialApp(
       home: MaterialDesktopVideoControlsTheme(
-        normal: const MaterialDesktopVideoControlsThemeData(
+        normal: MaterialDesktopVideoControlsThemeData(
+          detectLiveStreams: detect,
           visibleOnMount: true,
           // Keep the bars mounted for the whole test.
-          controlsHoverDuration: Duration(hours: 1),
+          controlsHoverDuration: const Duration(hours: 1),
         ),
-        fullscreen: const MaterialDesktopVideoControlsThemeData(),
+        fullscreen: MaterialDesktopVideoControlsThemeData(
+          detectLiveStreams: detect,
+        ),
         child: VideoControls(
           player: player,
           wakelock: false,
@@ -122,6 +134,18 @@ void main() {
 
       await _tearDown(tester, player);
     });
+
+    testWidgets('live detection is off by default: duration as reported', (
+      tester,
+    ) async {
+      final player = await _pumpMobile(tester, _fvpLiveDuration, detect: false);
+
+      expect(find.text('LIVE • 00:18'), findsNothing);
+      expect(find.textContaining('106751991'), findsOneWidget);
+      expect(tester.getSize(find.byType(MaterialSeekBar)).height, isNonZero);
+
+      await _tearDown(tester, player);
+    });
   });
 
   group('desktop controls', () {
@@ -147,6 +171,24 @@ void main() {
       final player = await _pumpDesktop(tester, const Duration(minutes: 1));
 
       expect(find.text('00:18 / 01:00'), findsOneWidget);
+      expect(
+        tester.getSize(find.byType(MaterialDesktopSeekBar)).height,
+        isNonZero,
+      );
+
+      await _tearDown(tester, player);
+    });
+    testWidgets('live detection is off by default: duration as reported', (
+      tester,
+    ) async {
+      final player = await _pumpDesktop(
+        tester,
+        _fvpLiveDuration,
+        detect: false,
+      );
+
+      expect(find.text('LIVE • 00:18'), findsNothing);
+      expect(find.textContaining('106751991'), findsOneWidget);
       expect(
         tester.getSize(find.byType(MaterialDesktopSeekBar)).height,
         isNonZero,
